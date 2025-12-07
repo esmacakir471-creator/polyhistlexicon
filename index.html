@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PolyHist Lexicon – 4-Lang Glossary</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    /* --------- THEME COLORS --------- */
+    :root {
+        --bg-red: #7a1f1f;        /* Vintage kırmızı */
+        --text-red: #8a1e1e;      /* Yazı kırmızısı */
+        --cream: #fdf9f2;         /* Kart kremi */
+        --dark: #1b1b1b;          /* Siyah */
+    }
+
+    /* --------- PAGE BASE --------- */
+    body {
+        margin: 0;
+        font-family: 'Playfair Display', serif;
+        background: var(--bg-red) url('https://www.transparenttextures.com/patterns/old-wall.png');
+        background-attachment: fixed;
+        background-size: cover;
+        color: var(--dark);
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 30px 20px;
+    }
+
+    /* --------- TITLE --------- */
+    h1 {
+        text-align: center;
+        font-size: 48px;
+        color: var(--cream);
+        letter-spacing: 2px;
+        text-shadow: 0 0 8px rgba(0,0,0,0.3);
+        margin-bottom: 40px;
+    }
+
+    /* --------- SEARCH BAR --------- */
+    #search {
+        width: 100%;
+        padding: 14px;
+        font-size: 18px;
+        border: 2px solid var(--cream);
+        background: #fff;
+        outline: none;
+        margin-bottom: 40px;
+    }
+
+    /* --------- ENTRY CARD --------- */
+    .card {
+        background: var(--cream) url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+        border: 1px solid #e0d8c8;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        color: var(--text-red);
+    }
+
+    .term {
+        font-size: 30px;
+        font-weight: 600;
+        color: var(--text-red);
+    }
+
+    .pos {
+        font-size: 16px;
+        margin-left: 5px;
+        opacity: 0.8;
+    }
+
+    .phonetic {
+        font-size: 17px;
+        opacity: 0.8;
+        margin-top: 5px;
+    }
+
+    .speak {
+        cursor: pointer;
+        margin-left: 10px;
+        font-size: 20px;
+    }
+
+    .definition, .example {
+        margin-top: 12px;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .lang-buttons {
+        margin-top: 20px;
+    }
+
+    .lang-buttons button {
+        border: none;
+        background: var(--bg-red);
+        color: var(--cream);
+        padding: 8px 14px;
+        margin-right: 8px;
+        cursor: pointer;
+    }
+
+    .lang-buttons button:hover {
+        background: #5d1717;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>PolyHist Lexicon</h1>
+
+    <input type="text" id="search" placeholder="Search a term...">
+
+    <div id="entries"></div>
+</div>
+
+<script>
+/* --------- DATA --------- */
+const entries = [
+    {
+        id: 1,
+        en: {
+            term: "Caravanserai",
+            pos: "noun",
+            phonetic: "/ˌkarəˈvænsəraɪ/",
+            def: "In the past, a place where travellers could stay in desert areas of Asia and North Africa.",
+            ex: "Merchants stayed at the caravanserai before crossing the desert."
+        },
+        tr: {
+            term: "Kervansaray",
+            pos: "isim",
+            def: "Uzun yolculuk yapan tüccarların konakladığı büyük han.",
+            ex: "Tüccarlar çöle geçmeden önce kervansarayda dinlendi."
+        },
+        fr: {
+            term: "Caravansérail",
+            pos: "nom",
+            def: "Les voyageurs y passaient la nuit lors de longs trajets.",
+            ex: "Ils se sont arrêtés au caravansérail pour se reposer."
+        },
+        kr: {
+            term: "카라반사라이",
+            pos: "명사",
+            def: "장거리 여행자들이 쉬어가던 숙소.",
+            ex: "그들은 사막을 건너기 전에 카라반사라이에서 쉬었다."
+        }
+    }
+  {
+    id: 2,
+    en: {
+        term: "Primary Source",
+        pos: "noun",
+        def: "An original document or evidence created at the time under study.",
+        ex: "Letters from soldiers are valuable primary sources for historians."
+    },
+    tr: {
+        term: "Birincil Kaynak",
+        pos: "isim",
+        def: "İncelenen dönemde üretilmiş özgün belge veya kanıt.",
+        ex: "Askerlerin yazdığı mektuplar tarihçiler için önemli birincil kaynaklardır."
+    },
+    fr: {
+        term: "Source primaire",
+        pos: "nom",
+        def: "Un document original créé à l’époque étudiée.",
+        ex: "Les lettres des soldats sont des sources primaires précieuses."
+    },
+    kr: {
+        term: "1차 자료",
+        pos: "명사",
+        def: "연구 대상 시기에 직접 만들어진 원본 자료.",
+        ex: "병사들의 편지는 역사 연구에서 중요한 1차 자료이다."
+    }
+}
+  {
+    id: 3,
+    en: {
+        term: "Historiography",
+        pos: "noun",
+        def: "The study of how history is written and the methods used by historians.",
+        ex: "Historiography helps us understand how interpretations of the past change over time."
+    },
+    tr: {
+        term: "Tarih Yazımı",
+        pos: "isim",
+        def: "Tarihin nasıl yazıldığını ve tarihçilerin kullandığı yöntemleri inceleyen alan.",
+        ex: "Tarih yazımı, geçmişe dair yorumların zaman içinde nasıl değiştiğini anlamamızı sağlar."
+    },
+    fr: {
+        term: "Historiographie",
+        pos: "nom",
+        def: "L’étude de la manière dont l’histoire est écrite.",
+        ex: "L’historiographie montre comment les interprétations du passé évoluent."
+    },
+    kr: {
+        term: "역사서술학",
+        pos: "명사",
+        def: "역사가 어떻게 쓰이는지 연구하는 학문.",
+        ex: "역사서술학은 과거에 대한 해석이 어떻게 달라지는지 보여준다."
+    }
+}
+  {
+    id: 4,
+    en: {
+        term: "Anachronism",
+        pos: "noun",
+        def: "Something placed in the wrong historical period.",
+        ex: "A smartphone in a medieval movie is an obvious anachronism."
+    },
+    tr: {
+        term: "Tarih Dışılık / Anakronizm",
+        pos: "isim",
+        def: "Bir şeyin yanlış tarihsel döneme yerleştirilmesi.",
+        ex: "Ortaçağ filminde akıllı telefon görmek açık bir anakronizmdir."
+    },
+    fr: {
+        term: "Anachronisme",
+        pos: "nom",
+        def: "Un élément placé dans une époque à laquelle il n’appartient pas.",
+        ex: "Un smartphone dans un film médiéval est un anachronisme évident."
+    },
+    kr: {
+        term: "시대착오",
+        pos: "명사",
+        def: "어떤 요소가 잘못된 역사적 시기에 놓인 것.",
+        ex: "중세 영화에 스마트폰이 나오면 명백한 시대착오이다."
+    }
+}
+  {
+    id: 5,
+    en: {
+        term: "Chronology",
+        pos: "noun",
+        def: "The arrangement of events in the order they occurred.",
+        ex: "The historian created a clear chronology of the war."
+    },
+    tr: {
+        term: "Kronoloji",
+        pos: "isim",
+        def: "Olayların gerçekleşme sırasına göre düzenlenmesi.",
+        ex: "Tarihçi, savaşın kronolojisini ayrıntılı bir şekilde oluşturdu."
+    },
+    fr: {
+        term: "Chronologie",
+        pos: "nom",
+        def: "L’organisation des événements selon leur ordre d’occurrence.",
+        ex: "L’historien a établi une chronologie claire de la guerre."
+    },
+    kr: {
+        term: "연대기",
+        pos: "명사",
+        def: "사건을 발생 순서대로 배열한 것.",
+        ex: "역사가는 전쟁의 연대기를 명확히 정리했다."
+    }
+}
+  {
+    id: 6,
+    en: {
+        term: "Secondary Source",
+        pos: "noun",
+        def: "A work that analyzes or interprets primary sources.",
+        ex: "Textbooks are common secondary sources."
+    },
+    tr: {
+        term: "İkincil Kaynak",
+        pos: "isim",
+        def: "Birincil kaynakları yorumlayan veya analiz eden çalışmalar.",
+        ex: "Ders kitapları yaygın bir ikincil kaynaktır."
+    },
+    fr: {
+        term: "Source secondaire",
+        pos: "nom",
+        def: "Une analyse ou interprétation de sources primaires.",
+        ex: "Les manuels scolaires sont des sources secondaires courantes."
+    },
+    kr: {
+        term: "2차 자료",
+        pos: "명사",
+        def: "1차 자료를 분석하거나 해석한 자료.",
+        ex: "교과서는 대표적인 2차 자료이다."
+    }
+}
+  {
+    id: 7,
+    en: {
+        term: "Census",
+        pos: "noun",
+        def: "An official count of a population.",
+        ex: "The government conducted a census to update demographic data."
+    },
+    tr: {
+        term: "Nüfus Sayımı",
+        pos: "isim",
+        def: "Bir ülkedeki nüfusun resmî olarak sayılması.",
+        ex: "Hükümet demografik verileri güncellemek için nüfus sayımı yaptı."
+    },
+    fr: {
+        term: "Recensement",
+        pos: "nom",
+        def: "Le dénombrement officiel de la population.",
+        ex: "Le gouvernement a réalisé un recensement national."
+    },
+    kr: {
+        term: "인구 조사",
+        pos: "명사",
+        def: "공식적으로 인구를 조사하는 것.",
+        ex: "정부는 최신 자료를 위해 인구 조사를 실시했다."
+    }
+}
+  {
+    id: 8,
+    en: {
+        term: "Colonialism",
+        pos: "noun",
+        def: "A system in which a country controls and exploits another territory.",
+        ex: "Colonialism shaped the political borders of many regions."
+    },
+    tr: {
+        term: "Sömürgecilik",
+        pos: "isim",
+        def: "Bir ülkenin başka bir bölgeyi kontrol edip sömürmesi.",
+        ex: "Sömürgecilik birçok bölgenin siyasi sınırlarını belirledi."
+    },
+    fr: {
+        term: "Colonialisme",
+        pos: "nom",
+        def: "Le contrôle et l’exploitation d’un territoire par un autre pays.",
+        ex: "Le colonialisme a façonné les frontières politiques de nombreuses régions."
+    },
+    kr: {
+        term: "식민주의",
+        pos: "명사",
+        def: "한 나라가 다른 지역을 지배하고 착취하는 체제.",
+        ex: "식민주의는 여러 지역의 국경 형성에 영향을 주었다."
+    }
+}
+  {
+    id: 9,
+    en: {
+        term: "Feudalism",
+        pos: "noun",
+        def: "A medieval social system where land was exchanged for loyalty and service.",
+        ex: "Feudalism shaped political and economic life in medieval Europe."
+    },
+    tr: {
+        term: "Feodalizm",
+        pos: "isim",
+        def: "Toprağın sadakat ve hizmet karşılığında dağıtıldığı Ortaçağ sistemi.",
+        ex: "Feodalizm, Ortaçağ Avrupa’sının siyasi ve ekonomik yaşamını belirledi."
+    },
+    fr: {
+        term: "Féodalisme",
+        pos: "nom",
+        def: "Un système médiéval fondé sur l’échange de terres contre loyauté.",
+        ex: "Le féodalisme dominait l’Europe médiévale."
+    },
+    kr: {
+        term: "봉건제도",
+        pos: "명사",
+        def: "토지를 충성·봉사와 맞바꾸던 중세의 사회 체제.",
+        ex: "봉건제도는 중세 유럽의 사회 구조를 형성했다."
+    }
+}
+  {
+    id: 10,
+    en: {
+        term: "Imperialism",
+        pos: "noun",
+        def: "A policy of extending power through diplomacy or military force.",
+        ex: "Imperialism influenced global politics in the 19th century."
+    },
+    tr: {
+        term: "Emperyalizm",
+        pos: "isim",
+        def: "Bir devletin gücünü diplomasi veya askerî yollarla genişletme politikası.",
+        ex: "Emperyalizm, 19. yüzyıl dünya siyasetini büyük ölçüde etkiledi."
+    },
+    fr: {
+        term: "Impérialisme",
+        pos: "nom",
+        def: "Une politique visant à étendre le pouvoir d’un État.",
+        ex: "L’impérialisme a marqué la politique mondiale du XIXe siècle."
+    },
+    kr: {
+        term: "제국주의",
+        pos: "명사",
+        def: "외교 또는 군사력으로 국가의 영향력을 확장하려는 정책.",
+        ex: "제국주의는 19세기 세계 정세에 큰 영향을 주었다."
+    }
+}
+  {
+    id: 11,
+    en: {
+        term: "Dynasty",
+        pos: "noun",
+        def: "A line of hereditary rulers from the same family.",
+        ex: "The Ming Dynasty ruled China for nearly three centuries."
+    },
+    tr: {
+        term: "Hanedan",
+        pos: "isim",
+        def: "Aynı aileden gelen ardışık hükümdarların oluşturduğu yönetim.",
+        ex: "Ming Hanedanı Çin’i yaklaşık üç yüzyıl yönetti."
+    },
+    fr: {
+        term: "Dynastie",
+        pos: "nom",
+        def: "Une succession de dirigeants issus de la même famille.",
+        ex: "La dynastie Ming a gouverné la Chine pendant près de trois siècles."
+    },
+    kr: {
+        term: "왕조",
+        pos: "명사",
+        def: "같은 가문에서 나온 통치자들이 이어지는 체제.",
+        ex: "명나라 왕조는 약 300년 동안 중국을 지배했다."
+    }
+}
+  
+   id: *,
+        en: {
+            term: "Caravan",
+            pos: "noun",
+            phonetic: "/ˌkarəˈvænsəraɪ/",
+            def: "A group of people with vehicles or animals who are travelling together, especially across the desert.",
+            ex: "A caravan traveled across the desert, carrying spices and fabrics."
+        },
+        tr: {
+            term: "Kervan",
+            pos: "isim",
+            def: "Uzun yolculuk yapan tüccarların konakladığı büyük han.",
+            ex: "Tüccarlar çöle geçmeden önce kervansarayda dinlendi."
+        },
+        fr: {
+            term: "Caravane",
+            pos: "nom",
+            def: "Les voyageurs y passaient la nuit lors de longs trajets.",
+            ex: "Ils se sont arrêtés au caravansérail pour se reposer."
+        },
+        kr: {
+            term: "캐러밴",
+            pos: "명사",
+            def: "장거리 여행자들이 쉬어가던 숙소.",
+            ex: "그들은 사막을 건너기 전에 카라반사라이에서 쉬었다."
+        }
+    }
+];
+
+/* --------- RENDER FUNCTION --------- */
+function renderEntries(list) {
+    const container = document.getElementById("entries");
+    container.innerHTML = "";
+
+    list.forEach(item => {
+        const e = item.en;
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <div class="term">${e.term} <span class="pos">(${e.pos})</span></div>
+            <div class="phonetic">${e.phonetic}
+                <span class="speak" onclick="speak('${e.term}')">🔊</span>
+            </div>
+            <div class="definition">${e.def}</div>
+            <div class="example"><i>${e.ex}</i></div>
+
+            <div class="lang-buttons">
+                <button onclick="showLang(${item.id}, 'tr')">🇹🇷</button>
+                <button onclick="showLang(${item.id}, 'fr')">🇫🇷</button>
+                <button onclick="showLang(${item.id}, 'kr')">🇰🇷</button>
+                <button onclick="showLang(${item.id}, 'en')">🇬🇧</button>
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+/* --------- SEARCH --------- */
+document.getElementById("search").addEventListener("input", function() {
+    const q = this.value.toLowerCase();
+    const filtered = entries.filter(item =>
+        item.en.term.toLowerCase().includes(q)
+    );
+    renderEntries(filtered);
+});
+
+/* --------- LANGUAGE SWITCH --------- */
+function showLang(id, lang) {
+    const item = entries.find(e => e.id === id);
+    const data = item[lang];
+
+    const box = document.getElementById("entries");
+    box.innerHTML = "";
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="term">${data.term} <span class="pos">(${data.pos})</span></div>
+        <div class="definition">${data.def}</div>
+        <div class="example"><i>${data.ex}</i></div>
+
+        <div class="lang-buttons">
+            <button onclick="renderEntries(entries)">🔙 Back</button>
+        </div>
+    `;
+
+    box.appendChild(card);
+}
+
+/* --------- TEXT-TO-SPEECH --------- */
+function speak(text) {
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "en-US";
+    speechSynthesis.speak(msg);
+}
+
+/* --------- INIT --------- */
+renderEntries(entries);
+</script>
+
+</body>
+</html>
